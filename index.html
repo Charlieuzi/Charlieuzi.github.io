@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expediente Silencioso — Agencia de Investigación Inclusiva</title>
+<title>Caso 301</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
   :root{color-scheme:dark}
@@ -33,7 +33,7 @@
 <body>
 <header class="sticky top-0 z-20 flex items-center gap-3 px-3 py-2 bg-[#16181c]/95 border-b border-[#3a3f49]">
   <button class="btn2" onclick="inicioIr()" aria-label="Volver al inicio y cambiar de caso">🏠 Inicio</button>
-  <span class="serif text-lg text-amber-300">🔎 CASO-301</span>
+  <span class="serif text-lg text-amber-300">🔎 Caso 301</span>
   <span id="hc" class="ml-auto text-sm text-stone-400"></span>
 </header>
 <main id="app" class="max-w-5xl mx-auto px-3 pb-16 pt-4"></main>
@@ -47,8 +47,8 @@
    2) Cambia ARCHIVOS_LISTOS a true.
    3) Para cambiar un archivo, edita su nombre (campos v: e img:).
    ===================================================================== */
-const ARCHIVOS_LISTOS = true;      // false = muestra recuadros con el nombre del archivo
-const CARPETA_VIDEOS  = '';
+const ARCHIVOS_LISTOS = false;      // false = muestra recuadros con el nombre del archivo
+const CARPETA_VIDEOS  = 'videos/';
 const CARPETA_IMG     = 'img/';
 
 // Convención de texto: *palabra* = dato clave resaltado en ámbar; \n = nuevo párrafo.
@@ -239,9 +239,7 @@ function acusar() {
 
 /* ============================ NAVEGACIÓN ============================ */
 function inicio() {
-  return '<section class="max-w-xl mx-auto text-center py-8"><div class="sello">CONFIDENCIAL</div>' +
-    '<h1 class="serif text-4xl sm:text-5xl text-amber-300 mt-6">Expediente Silencioso</h1>' +
-    '<p class="mt-2 text-lg text-stone-300">Agencia de Investigación Inclusiva</p>' +
+  return '<section class="max-w-xl mx-auto text-center py-8"><h1><img src="Logo.jpeg" alt="Caso 301" class="mx-auto w-64 sm:w-80" style="filter:invert(1);mix-blend-mode:screen"></h1>' +
     '<div class="card p-5 mt-8 text-left"><label for="cod" class="text-amber-300 font-semibold">Código del caso</label>' +
     '<input id="cod" class="inp" placeholder="CASO-01" autocomplete="off" onkeydown="if(event.key===\'Enter\')abrirCodigo()">' +
     '<p id="err" class="text-red-300 mt-2 min-h-[1.5rem]" role="alert"></p><button class="btn w-full" onclick="abrirCodigo()">📂 Abrir Expediente</button></div>' +
