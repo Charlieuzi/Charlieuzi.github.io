@@ -58,7 +58,7 @@
    ===================================================================== */
 const ARCHIVOS_LISTOS = true;       // false = muestra recuadros con el nombre del archivo
 const CARPETA_VIDEOS  = '';
-const CARPETA_IMG     = 'img/';
+const CARPETA_IMG     = '';
 
 // Convención de texto: *palabra* = dato clave resaltado en ámbar; \n = nuevo párrafo.
 const CASOS = {
@@ -194,10 +194,12 @@ function vDocs(c, sec) {
   }
   return h + (cur === null ? '<p class="mt-5 text-stone-400">👆 Toca una tarjeta para abrir su video y su texto.</p>' : visor(ds[cur]));
 }
+// Si la imagen no carga, prueba otras extensiones (gif, png, jpg, jpeg, webp)
+function sigExt(i) { const e = ['gif', 'png', 'jpg', 'jpeg', 'webp'], n = +(i.dataset.k || 0) + 1; if (n < e.length) { i.dataset.k = n; i.src = i.src.replace(/\.\w+$/, '.' + e[n]); } else i.remove(); }
 function vGlosario(c) {
   return '<p class="mt-4 text-stone-400 text-sm">Descripciones orientativas: sustitúyelas por la seña LSM oficial de tu equipo (imagen o GIF).</p><div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3">' + c.glosario.map(g =>
-    '<article class="card p-3"><div class="relative aspect-square rounded-lg overflow-hidden ph"><span class="text-3xl" aria-hidden="true">🖐️</span><code class="text-xs">' + g.img + '</code>' +
-    (ARCHIVOS_LISTOS ? '<img src="' + CARPETA_IMG + g.img + '" alt="Seña de ' + g.n + '" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">' : '') +
+    '<article class="card p-3"><div class="relative aspect-video rounded-lg overflow-hidden ph"><span class="text-3xl" aria-hidden="true">🖐️</span><code class="text-xs">' + g.img + '</code>' +
+    (ARCHIVOS_LISTOS ? '<img src="' + CARPETA_IMG + g.img + '" alt="Seña de ' + g.n + '" class="absolute inset-0 w-full h-full object-contain bg-black" onerror="sigExt(this)">' : '') +
     '</div><h3 class="serif text-xl text-amber-300 mt-2">' + g.n + '</h3><p class="text-sm text-stone-300">' + g.d + '</p></article>').join('') + '</div>';
 }
 function vSenas(c) {
