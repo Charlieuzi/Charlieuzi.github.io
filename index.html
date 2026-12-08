@@ -5,33 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caso 301</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{amber:{200:'#E8AE72',300:'#D9954F'},stone:{300:'#C9B896',400:'#8F8467'}}}}}</script>
 <style>
   :root{color-scheme:dark}
-  body{background:radial-gradient(circle at 50% -10%,#2b2f37 0,#16181c 60%) fixed;color:#e9e6df;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  body{background:radial-gradient(circle at 50% -10%,#3A0507 0,#14100D 60%) fixed;color:#C9B896;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
   .serif{font-family:Georgia,"Times New Roman",serif}
-  mark{background:none;color:#fbbf24;font-weight:700;border-bottom:1px solid rgba(251,191,36,.45)}
-  .card{background:#22262d;border:1px solid #3a3f49;border-radius:.75rem}
-  .card.sel{border-color:#fbbf24;background:#2d2a1f}
+  mark{background:none;color:#D9954F;font-weight:700;border-bottom:1px solid rgba(217,149,79,.45)}
+  .card{background:#2A140A;border:1px solid #6E3A18;border-radius:.75rem}
+  .card.sel{border-color:#D9954F;background:#3A0507}
   .btn,.btn2,.tab{min-height:48px;padding:.5rem 1rem;border-radius:.6rem;font-weight:600;cursor:pointer}
-  .btn{background:#fbbf24;color:#1a1a1a}.btn:hover{background:#fcd34d}
-  .btn2,.tab{background:#2e333c;border:1px solid #454b56;color:#e9e6df}.btn2:hover,.tab:hover{border-color:#fbbf24}
+  .btn{background:#D9954F;color:#14100D}.btn:hover{background:#E8AE72}
+  .btn2,.tab{background:#2A140A;border:1px solid #6E3A18;color:#C9B896}.btn2:hover,.tab:hover{border-color:#D9954F}
   .tab{white-space:nowrap}
-  .act{background:#fbbf24!important;color:#111!important;border-color:#fbbf24!important}
+  .act{background:#D9954F!important;color:#14100D!important;border-color:#D9954F!important}
   button:disabled{opacity:.45;cursor:not-allowed}
-  :focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
-  .inp{width:100%;min-height:52px;margin-top:.5rem;padding:.6rem 1rem;border-radius:.6rem;background:#15171b;border:1px solid #454b56;color:#fff;font-size:1.25rem;letter-spacing:.08em}
-  .opt{display:flex;gap:.75rem;align-items:center;min-height:48px;padding:.6rem .9rem;margin-top:.5rem;border:1px solid #454b56;border-radius:.6rem;background:#2a2f37;cursor:pointer}
-  .opt:has(input:checked){border-color:#fbbf24;background:#3a3320}
-  .opt input{width:1.25rem;height:1.25rem;accent-color:#fbbf24}
-  .ph{display:flex;flex-direction:column;gap:.4rem;align-items:center;justify-content:center;text-align:center;padding:1rem;border:2px dashed rgba(251,191,36,.5);background:#14161a;border-radius:.5rem}
-  .ph code{color:#fbbf24;word-break:break-all}
-  .sello{display:inline-block;border:3px double #fbbf24;color:#fbbf24;padding:.25rem 1rem;font-family:ui-monospace,monospace;letter-spacing:.3em;transform:rotate(-4deg);font-weight:700}
-  .slot{min-height:56px;display:flex;align-items:center;justify-content:center;border:2px dashed #5a6170;border-radius:.6rem;font-weight:700;color:#fbbf24;font-size:1.1rem}
-  .ok{border:1px solid #fbbf24;background:#2d2a1f;border-radius:.75rem;padding:1rem}
+  :focus-visible{outline:3px solid #D9954F;outline-offset:2px}
+  .inp{width:100%;min-height:52px;margin-top:.5rem;padding:.6rem 1rem;border-radius:.6rem;background:#14100D;border:1px solid #6E3A18;color:#fff;font-size:1.25rem;letter-spacing:.08em}
+  .opt{display:flex;gap:.75rem;align-items:center;min-height:48px;padding:.6rem .9rem;margin-top:.5rem;border:1px solid #6E3A18;border-radius:.6rem;background:#2A140A;cursor:pointer}
+  .opt:has(input:checked){border-color:#D9954F;background:#3A0507}
+  .opt input{width:1.25rem;height:1.25rem;accent-color:#D9954F}
+  .ph{display:flex;flex-direction:column;gap:.4rem;align-items:center;justify-content:center;text-align:center;padding:1rem;border:2px dashed rgba(217,149,79,.5);background:#14100D;border-radius:.5rem}
+  .ph code{color:#D9954F;word-break:break-all}
+  .sello{display:inline-block;border:3px double #D9954F;color:#D9954F;padding:.25rem 1rem;font-family:ui-monospace,monospace;letter-spacing:.3em;transform:rotate(-4deg);font-weight:700}
+  .slot{min-height:56px;display:flex;align-items:center;justify-content:center;border:2px dashed #8F8467;border-radius:.6rem;font-weight:700;color:#D9954F;font-size:1.1rem}
+  .ok{border:1px solid #D9954F;background:#3A0507;border-radius:.75rem;padding:1rem}
+  body{overflow-x:clip}
+  @keyframes subir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .fade{animation:subir .45s cubic-bezier(.2,.7,.2,1) both}
+  .btn,.btn2,.tab,.card,.opt{transition:background-color .25s,border-color .25s,color .25s,transform .2s}
+  .btn:active,.btn2:active,.tab:active{transform:scale(.97)}
+  .cinta{width:120vw;margin-left:calc(50% - 60vw);background:#E0B33A;color:#14100D;font:800 .95rem ui-monospace,monospace;letter-spacing:.25em;white-space:nowrap;overflow:hidden;padding:.4rem 0;border-top:3px solid #14100D;border-bottom:3px solid #14100D;box-shadow:0 6px 14px rgba(0,0,0,.55)}
+  .cinta.a{transform:rotate(-3deg)}.cinta.b{transform:rotate(2.5deg);margin-top:2.5rem}
+  @media(prefers-reduced-motion:reduce){.fade{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="sticky top-0 z-20 flex items-center gap-3 px-3 py-2 bg-[#16181c]/95 border-b border-[#3a3f49]">
+<header class="sticky top-0 z-20 flex items-center gap-3 px-3 py-2 bg-[#14100D]/95 border-b border-[#6E3A18]">
   <button class="btn2" onclick="inicioIr()" aria-label="Volver al inicio y cambiar de caso">🏠 Inicio</button>
   <span class="serif text-lg text-amber-300">🔎 Caso 301</span>
   <span id="hc" class="ml-auto text-sm text-stone-400"></span>
@@ -47,8 +56,8 @@
    2) Cambia ARCHIVOS_LISTOS a true.
    3) Para cambiar un archivo, edita su nombre (campos v: e img:).
    ===================================================================== */
-const ARCHIVOS_LISTOS = true;      // false = muestra recuadros con el nombre del archivo
-const CARPETA_VIDEOS  = 'videos/';
+const ARCHIVOS_LISTOS = true;       // false = muestra recuadros con el nombre del archivo
+const CARPETA_VIDEOS  = '';
 const CARPETA_IMG     = 'img/';
 
 // Convención de texto: *palabra* = dato clave resaltado en ámbar; \n = nuevo párrafo.
@@ -153,6 +162,8 @@ const $ = s => document.querySelector(s);
 const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 // Convierte texto con *marcas* y saltos de línea en párrafos con datos clave resaltados
 const fmt = t => esc(t).split('\n').map(p => '<p class="mb-4">' + p.replace(/\*(.+?)\*/g, '<mark>$1</mark>') + '</p>').join('');
+const cinta = n => '<div class="cinta ' + (n === 1 ? 'a' : 'b') + '" aria-hidden="true">' + (n === 1 ? 'NO TRASPASAR · CONFIDENCIAL · ' : 'POLICÍA · NO PASAR · CONFIDENCIAL · ').repeat(8) + '</div>';
+function anim(el) { if (S.anim === 2) el = $('#visor'); if (S.anim && el) el.classList.add('fade'); S.anim = 0; }
 const rk = i => S.caso + '_' + i;
 
 /* ===================== VISOR INCLUSIVO (LSM + texto) ===================== */
@@ -239,31 +250,31 @@ function acusar() {
 
 /* ============================ NAVEGACIÓN ============================ */
 function inicio() {
-  return '<section class="max-w-xl mx-auto text-center py-8"><h1><img src="Logo.jpeg" alt="Caso 301" class="mx-auto w-64 sm:w-80" style="filter:invert(1);mix-blend-mode:screen"></h1>' +
+  return '<section class="max-w-xl mx-auto text-center py-8">' + cinta(1) + '<h1 class="mt-8"><img src="Logo.jpeg" alt="Caso 301" class="mx-auto w-64 sm:w-80" style="filter:invert(1);mix-blend-mode:screen"></h1>' +
     '<div class="card p-5 mt-8 text-left"><label for="cod" class="text-amber-300 font-semibold">Código del caso</label>' +
     '<input id="cod" class="inp" placeholder="CASO-01" autocomplete="off" onkeydown="if(event.key===\'Enter\')abrirCodigo()">' +
     '<p id="err" class="text-red-300 mt-2 min-h-[1.5rem]" role="alert"></p><button class="btn w-full" onclick="abrirCodigo()">📂 Abrir Expediente</button></div>' +
     '<div class="mt-6"><p class="text-sm text-stone-400 mb-2">Acceso rápido de prueba</p><div class="flex gap-2 justify-center">' +
-    '<button class="btn2 text-sm" onclick="abrir(\'CASO-01\')">☕ Caso 1</button><button class="btn2 text-sm" onclick="abrir(\'CASO-02\')">🖼️ Caso 2</button></div></div></section>';
+    '<button class="btn2 text-sm" onclick="abrir(\'CASO-01\')">☕ Caso 1</button><button class="btn2 text-sm" onclick="abrir(\'CASO-02\')">🖼️ Caso 2</button></div></div>' + cinta(2) + '</section>';
 }
 function abrirCodigo() {
   const k = $('#cod').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), f = Object.keys(CASOS).find(x => x.replace('-', '') === k);
   if (f) abrir(f); else $('#err').textContent = 'Código no válido. Prueba con CASO-01 o CASO-02.';
 }
-function abrir(k) { S.caso = k; S.sec = 0; S.doc = null; S.sel = []; S.sMsg = ''; S.msg = ''; render(); window.scrollTo(0, 0); }
-function inicioIr() { S.caso = null; render(); window.scrollTo(0, 0); }
-function ir(i) { S.sec = i; S.doc = null; render(); }
-function selDoc(i) { S.doc = i; render(); setTimeout(() => { const v = $('#visor'); if (v) v.scrollIntoView({ behavior: 'smooth' }); }, 30); }
+function abrir(k) { S.anim = 1; S.caso = k; S.sec = 0; S.doc = null; S.sel = []; S.sMsg = ''; S.msg = ''; render(); window.scrollTo(0, 0); }
+function inicioIr() { S.anim = 1; S.caso = null; render(); window.scrollTo(0, 0); }
+function ir(i) { S.anim = 1; S.sec = i; S.doc = null; render(); }
+function selDoc(i) { S.anim = 2; S.doc = i; render(); setTimeout(() => { const v = $('#visor'); if (v) v.scrollIntoView({ behavior: 'smooth' }); }, 30); }
 
 function render() {
   const app = $('#app'), hc = $('#hc');
-  if (!S.caso) { hc.textContent = ''; app.innerHTML = inicio(); return; }
+  if (!S.caso) { hc.textContent = ''; app.innerHTML = inicio(); anim(app.firstElementChild); return; }
   const c = CASOS[S.caso], sec = c.secciones[S.sec];
   hc.textContent = S.caso;
   const tabs = c.secciones.map((s, i) => '<button role="tab" aria-selected="' + (i === S.sec) + '" onclick="ir(' + i + ')" class="tab ' + (i === S.sec ? 'act' : '') + '"><span aria-hidden="true">' + s.i + '</span> ' + s.n + '</button>').join('');
   const cuerpo = { docs: vDocs, glosario: vGlosario, senas: vSenas, pistas: vPistas, acusacion: vAcusacion }[sec.tipo](c, sec);
   app.innerHTML = '<div class="mb-4"><p class="text-sm text-amber-300">Expediente ' + S.caso + ' · Dificultad ' + c.dif.toLowerCase() + '</p><h1 class="serif text-3xl">' + c.i + ' ' + c.titulo + '</h1></div>' +
-    '<nav role="tablist" aria-label="Secciones del caso" class="flex gap-2 overflow-x-auto pb-2">' + tabs + '</nav>' + cuerpo;
+    '<nav role="tablist" aria-label="Secciones del caso" class="flex gap-2 overflow-x-auto pb-2">' + tabs + '</nav><div id="cuerpo">' + cuerpo + '</div>'; anim($('#cuerpo'));
 }
 render();
 </script>
